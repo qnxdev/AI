@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Prompt Engineering Templates</title>
+    <style>
+      :root {
+        --bg-color: #232524;
+        --container-bg: #000;
+        --code-bg: #1e1e1e;
+        --code-text: #d4d4d4;
+        --btn-bg: #0392e6;
+        --btn-hover: #1d4ed8;
+        --success-color: #10b981;
+        --text-main: #ffffff;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        margin: 0;
+        padding: 40px 20px;
+      }
+
+      .main-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .section-card {
+        background: var(--container-bg);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        margin-top: 0;
+        font-size: 1.25rem;
+        color: var(--btn-bg);
+        border-bottom: 2px solid #e5e7eb;
+        padding-bottom: 8px;
+      }
+
+      .description {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        color: #4b5563;
+      }
+
+      .code-wrapper {
+        position: relative;
+        background-color: var(--code-bg);
+        border-radius: 8px;
+        margin-top: 10px;
+      }
+
+      pre {
+        margin: 0;
+        padding: 20px;
+        color: var(--code-text);
+        font-family: "Fira Code", "Courier New", monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: pre-wrap;
+      }
+
+      .copy-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 5px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        transition: all 0.2s;
+      }
+
+      .copy-btn:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .copy-btn.success {
+        background-color: var(--success-color);
+        border-color: var(--success-color);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <header>
+        <h1>AI Prompt Templates</h1>
+        <p>Advanced engineering templates for better AI responses.</p>
+      </header>
+
+      <div class="section-card">
+        <h2>1. Constitutional AI Prompting</h2>
+        <p class="description">
+          Adds principles before instructions to set behavioral constraints.
+        </p>
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+          <pre>
+&lt;principles&gt;
+[Your guidelines]
+&lt;/principles&gt;
+
+&lt;task&gt;
+[Your actual request]
+&lt;/task&gt;</pre
+          >
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>2. Chain-of-Verification (CoVe)</h2>
+        <p class="description">
+          Forces self-correction through a verification loop.
+        </p>
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+          <pre>
+1. Answer this: [question]
+2. Generate 3 verification questions to check your answer
+3. Answer those questions
+4. Provide a corrected final answer based on verification</pre
+          >
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>3. Tree of Thoughts (ToT)</h2>
+        <p class="description">
+          Explores multiple reasoning paths simultaneously.
+        </p>
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+          <pre>
+Explore 3 different approaches to solve: [problem]
+
+For each approach:
+- Break down the reasoning steps
+- Evaluate pros and cons
+- Assign a confidence score
+
+Then recommend the best approach with justification.</pre
+          >
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>4. Role-Based Prompting with Constraints</h2>
+        <p class="description">
+          Defines expertise with specific, measurable limitations.
+        </p>
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+          <pre>
+You are a [role] with [specific expertise].
+
+Constraints:
+- Must include [requirement 1]
+- Cannot exceed [limit]
+- Optimize for [metric]
+
+Context: [background info]
+
+Task: [actual request]</pre
+          >
+        </div>
+      </div>
+
+      <div class="section-card">
+        <h2>5. Recursive Prompting</h2>
+        <p class="description">
+          Iterative systems that refine the previous output in loops.
+        </p>
+        <div class="code-wrapper">
+          <button class="copy-btn" onclick="copyText(this)">Copy</button>
+          <pre>
+Iteration 1: [Generate initial solution]
+
+Iteration 2: Review the solution from Iteration 1. Identify gaps and improve.
+
+Iteration 3: Review Iteration 2. Focus on [specific aspect]. Refine further.
+
+Final: Synthesize all iterations into the best version.</pre
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function copyText(button) {
+        const codeElement = button.nextElementSibling;
+        const text = codeElement.innerText;
+
+        navigator.clipboard.writeText(text).then(() => {
+          const originalText = button.innerText;
+          button.innerText = "Copied!";
+          button.classList.add("success");
+
+          setTimeout(() => {
+            button.innerText = originalText;
+            button.classList.remove("success");
+          }, 2000);
+        });
+      }
+    </script>
+  </body>
+</html>
